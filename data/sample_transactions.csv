@@ -1,0 +1,13 @@
+transaction_id,transaction_date,vendor,amount,department,payment_method,invoice_id,approved_by,vendor_country
+TXN1001,2026-11-02,ABC Supplies,12500,Operations,NEFT,INV-1001,Manager A,IN
+TXN1002,2026-11-03,Northstar Tech,145000,IT,NEFT,INV-1002,Manager B,IN
+TXN1003,2026-11-07,ABC Supplies,8200,Operations,Manual,INV-1003,,IN
+TXN1004,2026-11-08,Metro Services,9200,Finance,UPI,INV-1004,Manager C,IN
+TXN1005,2026-11-09,Northstar Tech,145000,IT,NEFT,INV-1002,Manager B,IN
+TXN1006,2026-11-10,Greenline Logistics,56000,Logistics,NEFT,INV-1006,Manager D,IN
+TXN1007,2026-11-11,Orchid Consulting,7800,HR,Cash,INV-1007,Manager E,IN
+TXN1008,2026-11-12,Bluewave Systems,22000,IT,NEFT,INV-1008,Manager A,IN
+TXN1009,2026-11-13,Delta Office Mart,4500,Operations,UPI,INV-1009,Manager B,IN
+TXN1010,2026-11-14,Silverline Transport,67000,Logistics,Manual,INV-1010,,IN
+TXN1011,2026-11-15,Orchid Consulting,19000,HR,NEFT,INV-1011,Manager C,IN
+TXN1012,2026-11-16,ABC Supplies,3100,Operations,UPI,INV-1012,Manager A,IN

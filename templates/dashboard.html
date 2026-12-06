@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">RISK & COMPLIANCE INTELLIGENCE</p><h1>Risk monitoring overview</h1>
+  <p class="muted">Review transaction patterns, control exceptions and data quality indicators.</p></div>
+  <a class="button secondary" href="/sample.csv">Download sample CSV</a>
+</section>
+<section class="stats">
+  <div class="stat"><span>Total transactions</span><strong>{{ data.total }}</strong></div>
+  <div class="stat danger"><span>High risk</span><strong>{{ data.high }}</strong></div>
+  <div class="stat warning"><span>Medium risk</span><strong>{{ data.medium }}</strong></div>
+  <div class="stat safe"><span>Low risk</span><strong>{{ data.low }}</strong></div>
+</section>
+<section class="panel upload-panel">
+  <div><h2>Analyse transaction data</h2><p class="muted">Upload a CSV with transaction_id, transaction_date, vendor, amount and department.</p></div>
+  <form action="/upload" method="post" enctype="multipart/form-data" class="upload-form">
+    <input type="file" name="file" accept=".csv" required><button class="button" type="submit">Upload & analyse</button>
+  </form>
+</section>
+<section class="grid two">
+  <div class="panel"><h2>Recent uploads</h2>
+    {% if data.batches %}<div class="table-wrap"><table><thead><tr><th>File</th><th>Rows</th><th>Uploaded</th></tr></thead><tbody>
+    {% for b in data.batches %}<tr><td><a href="/transactions?batch_id={{ b.id }}">{{ b.filename }}</a></td><td>{{ b.total_records }}</td><td>{{ b.uploaded_at }}</td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<p class="empty">No data yet. Upload the sample CSV to begin.</p>{% endif %}
+  </div>
+  <div class="panel"><h2>Risk distribution</h2>
+    {% set total = data.total if data.total else 1 %}
+    <div class="bar-row"><span>High</span><div class="bar"><i class="high" style="width:{{ data.high / total * 100 }}%"></i></div><b>{{ data.high }}</b></div>
+    <div class="bar-row"><span>Medium</span><div class="bar"><i class="medium" style="width:{{ data.medium / total * 100 }}%"></i></div><b>{{ data.medium }}</b></div>
+    <div class="bar-row"><span>Low</span><div class="bar"><i class="low" style="width:{{ data.low / total * 100 }}%"></i></div><b>{{ data.low }}</b></div>
+    <p class="muted small">Risk thresholds: High ≥ 60, Medium 30–59, Low 0–29.</p>
+  </div>
+</section>
+<section class="panel"><div class="section-heading"><h2>Latest flagged transactions</h2><a href="/transactions">View all →</a></div>
+{% if data.recent %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Vendor</th><th>Amount</th><th>Risk</th><th>Score</th></tr></thead><tbody>
+{% for r in data.recent %}<tr><td>{{ r.transaction_id or "—" }}</td><td>{{ r.vendor or "—" }}</td><td>₹{{ "%.2f"|format(r.amount or 0) }}</td><td><span class="pill {{ r.risk_level|lower }}">{{ r.risk_level }}</span></td><td>{{ r.risk_score }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">Your analysed transactions will appear here.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Audit trail | RiskLens{% endblock %}
+{% block content %}
+<p class="eyebrow">GOVERNANCE</p><h1>Audit trail</h1>
+<div class="panel"><p class="muted">System events recorded for traceability.</p>
+{% if logs %}<div class="table-wrap"><table><thead><tr><th>Event time (UTC)</th><th>Event</th><th>Details</th></tr></thead><tbody>
+{% for log in logs %}<tr><td>{{ log.event_time }}</td><td>{{ log.event_type }}</td><td>{{ log.details }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No audit events yet.</p>{% endif %}
+</div>
+{% endblock %}

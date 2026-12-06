@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Transactions | RiskLens{% endblock %}
+{% block content %}
+<div class="section-heading"><div><p class="eyebrow">ANALYSIS RESULTS</p><h1>Transaction review</h1><p class="muted">Sorted by highest risk score.</p></div>
+<a class="button secondary" href="/reports.csv{% if batch_id %}?batch_id={{ batch_id }}{% endif %}">Export CSV report</a></div>
+<div class="panel">
+{% if rows %}<div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Vendor</th><th>Date</th><th>Amount</th><th>Risk</th><th>Score</th><th>Findings</th><th>Data quality</th></tr></thead><tbody>
+{% for r in rows %}<tr>
+<td>{{ r.transaction_id or "—" }}</td><td>{{ r.vendor or "—" }}</td><td>{{ r.transaction_date }}</td><td>₹{{ "%.2f"|format(r.amount or 0) }}</td>
+<td><span class="pill {{ r.risk_level|lower }}">{{ r.risk_level }}</span></td><td><b>{{ r.risk_score }}</b></td>
+<td>{% for reason in r.risk_reasons %}<div class="finding">{{ reason }}</div>{% else %}<span class="muted">No rule triggered</span>{% endfor %}
+{% if r.ml_anomaly %}<div class="finding">ML anomaly: Yes</div>{% endif %}</td>
+<td>{% for issue in r.data_quality_issues %}<div class="finding">{{ issue }}</div>{% else %}<span class="muted">No basic issue</span>{% endfor %}</td>
+</tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">No transactions found. Upload a CSV from the dashboard.</p>{% endif %}
+</div>
+<p class="muted small">A flagged result is an indicator for human review, not proof of fraud or non-compliance.</p>
+{% endblock %}
